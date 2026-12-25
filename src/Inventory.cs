@@ -11,41 +11,38 @@ class Inventory
         items = new Dictionary<string, Item>();
     }
 
-   public bool Put(Item item)
-{
-    if (item == null) return false;
-    return Put(item.Description, item);
-}
+    public bool Put(Item item)
+    {
+        if (item == null) return false;
+        return Put(item.Description, item);
+    }
 
+    public bool Put(string itemName, Item item)
+    {
+        if (item == null || itemName == null)
+            return false;
 
-public bool Put(string itemName, Item item)
-{
-    if (item == null || itemName == null)
-        return false;
+        if (item.Weight > FreeWeight())
+            return false;
 
-    if (item.Weight > FreeWeight())
-        return false;
-
-    items[itemName.ToLower()] = item;
-    return true;
-}
+        items[itemName.ToLower()] = item;
+        return true;
+    }
 
     public Item Get(string itemName)
-{
-    if (itemName == null)
-        return null;
+    {
+        if (itemName == null)
+            return null;
 
-    string key = itemName.ToLower();
+        string key = itemName.ToLower();
 
-    if (!items.ContainsKey(key))
-        return null;
+        if (!items.ContainsKey(key))
+            return null;
 
-    Item item = items[key];
-    items.Remove(key);
-    return item;
-}
-
-
+        Item item = items[key];
+        items.Remove(key);
+        return item;
+    }
 
     public int TotalWeight()
     {

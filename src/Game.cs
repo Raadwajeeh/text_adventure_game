@@ -82,7 +82,6 @@ class Game
 
 
         // Start location
-        // Start location
         startRoom = outside;
         player = new Player(startRoom);
         roofUnlocked = false;
@@ -151,13 +150,13 @@ class Game
     {
         if (command.IsUnknown())
         {
-            // إذا السطر فاضي (CommandWord = "")
+            // Empty input: ask again without an error
             if (command.CommandWord == "")
             {
                 return;
             }
 
-            // غير ذلك: أمر غير معروف فعلاً
+            // The command really is unknown
             Console.WriteLine("I don't know what you mean...");
             return;
         }
@@ -225,7 +224,7 @@ class Game
 
         if (choice == "1")
         {
-            // إعادة تهيئة اللعبة بالكامل (الغرف + اللاعب + العناصر)
+            // Reset the whole game (rooms, player and items)
             CreateRooms();
             return true;
         }
@@ -276,7 +275,7 @@ class Game
             return;
         }
 
-        // ✅ Third word support: use key up
+        // Third word support: use key up
         if (command.HasThirdWord())
         {
             string item = command.SecondWord.ToLower();

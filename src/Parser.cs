@@ -23,10 +23,10 @@ class Parser
 		// string.Split() returns an array
 		string input = Console.ReadLine();
 
-		// ✅ إذا المستخدم ضغط Enter فقط أو كتب مسافات
+		// The user pressed Enter or typed only spaces
 		if (string.IsNullOrWhiteSpace(input))
 		{
-			// ✅ سطر فاضي فقط (تمييزه عن أمر غلط)
+			// An empty word distinguishes this from an unknown command
 			return new Command("", null, null);
 		}
 
